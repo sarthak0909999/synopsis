@@ -86,15 +86,15 @@ export default function App() {
         if (nextAvailable > 0) {
           nextAvailable -= 1;
           nextUsed += 1;
-          showNotification("🛡️ Grace Shield activated! Your streak is safely frozen today.");
+          showNotification("Grace Shield activated. Your streak is safely frozen today.");
         } else {
-          showNotification("⚠️ No Grace Day shields remaining this month.");
+          showNotification("No Grace Day shields remaining this month.");
           return prev;
         }
       } else {
         nextAvailable += 1;
         nextUsed = Math.max(0, nextUsed - 1);
-        showNotification("🛡️ Grace Shield disengaged.");
+        showNotification("Grace Shield disengaged.");
       }
 
       return {
@@ -114,7 +114,7 @@ export default function App() {
     setData((prev) => {
       const newBlocks = prev.study.focusBlocksToday + 1;
       const newMins = prev.study.totalMinutesToday + minutes;
-      showNotification(`🎉 25m Focus Block Recorded for "${subject}"!`);
+      showNotification(`25m focus block recorded for "${subject}"!`);
 
       return {
         ...prev,
@@ -254,11 +254,11 @@ export default function App() {
   const totalProteinLogged = data.nutrition.meals.reduce((acc, m) => acc + (m.protein || 0), 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#07090E] text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#141514] transition-colors duration-300">
       
       {/* Toast Notification Alert */}
       {notification && (
-        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white border border-slate-700 shadow-2xl text-xs font-semibold flex items-center gap-2 animate-bounce">
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white border border-slate-700 shadow-editorial text-xs font-semibold flex items-center gap-2 animate-bounce">
           <span>{notification}</span>
         </div>
       )}
@@ -287,7 +287,7 @@ export default function App() {
       />
 
       {/* Main Tracking Dashboard Body - All Dark Obsidian Aesthetic */}
-      <main className="flex-1 space-y-12 pb-16 bg-[#07090E]">
+      <main className="flex-1 space-y-12 pb-16 bg-[#F7F5F0]">
         
         {/* Core Section 2: Dashboard Overview & Streak Engine */}
         <DashboardOverview

@@ -140,7 +140,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
   });
 
   return (
-    <div id="nutrition" className="bg-white dark:bg-[#111827] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
+    <div id="nutrition" className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
@@ -148,7 +148,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             <Utensils className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-[#141514]">
               Diet & Nutrition Monitor
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -162,7 +162,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             sounds.playClick();
             setShowCustomForm(!showCustomForm);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-glow-indigo transition-all self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-[#141514] text-xs font-semibold shadow-card-soft transition-all self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>{showCustomForm ? 'Close Form' : 'Custom Meal Entry'}</span>
@@ -172,7 +172,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
       {/* MACRO BREAKDOWN CHIPS (Exactly styled after reference image with dark luxury contrast) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 my-6">
         {/* Calories Card */}
-        <div className="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-card-dark">
+        <div className="p-4 rounded-2xl bg-slate-900 text-[#141514] border border-slate-800 shadow-card-dark">
           <div className="flex items-center justify-between mb-2">
             <div className="p-2 rounded-xl bg-orange-500/20 text-orange-400">
               <Flame className="w-4 h-4 fill-orange-400" />
@@ -182,7 +182,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             </span>
           </div>
           <div className="text-xs text-slate-400 font-medium">Calories</div>
-          <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-white">
+          <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-[#141514]">
             {totalCalories} <span className="text-xs font-normal text-slate-400">/ {nutrition.calorieGoal} kcal</span>
           </div>
           {/* Bar */}
@@ -192,7 +192,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
         </div>
 
         {/* Protein Card (Hero Focus) */}
-        <div className="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-card-dark">
+        <div className="p-4 rounded-2xl bg-slate-900 text-[#141514] border border-slate-800 shadow-card-dark">
           <div className="flex items-center justify-between mb-2">
             <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
               <Beef className="w-4 h-4" />
@@ -211,7 +211,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
         </div>
 
         {/* Carbs Card */}
-        <div className="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-card-dark">
+        <div className="p-4 rounded-2xl bg-slate-900 text-[#141514] border border-slate-800 shadow-card-dark">
           <div className="flex items-center justify-between mb-2">
             <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400">
               <Apple className="w-4 h-4" />
@@ -221,7 +221,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             </span>
           </div>
           <div className="text-xs text-slate-400 font-medium">Carbohydrates</div>
-          <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-white">
+          <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-[#141514]">
             {totalCarbs}g <span className="text-xs font-normal text-slate-400">/ {nutrition.carbsGoal}g</span>
           </div>
           <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2.5">
@@ -230,7 +230,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
         </div>
 
         {/* Fats Card */}
-        <div className="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-card-dark">
+        <div className="p-4 rounded-2xl bg-slate-900 text-[#141514] border border-slate-800 shadow-card-dark">
           <div className="flex items-center justify-between mb-2">
             <div className="p-2 rounded-xl bg-purple-500/20 text-purple-400">
               <Fish className="w-4 h-4" />
@@ -240,7 +240,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             </span>
           </div>
           <div className="text-xs text-slate-400 font-medium">Healthy Fats</div>
-          <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-white">
+          <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-[#141514]">
             {totalFat}g <span className="text-xs font-normal text-slate-400">/ {nutrition.fatGoal}g</span>
           </div>
           <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2.5">
@@ -265,7 +265,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                 placeholder="e.g. Chipotle Double Chicken Salad"
                 value={mealName}
                 onChange={(e) => setMealName(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               />
             </div>
 
@@ -274,7 +274,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
               <select
                 value={mealCategory}
                 onChange={(e) => setMealCategory(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               >
                 <option value="Breakfast">Breakfast</option>
                 <option value="Lunch">Lunch</option>
@@ -291,7 +291,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                 type="number"
                 value={calories}
                 onChange={(e) => setCalories(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               />
             </div>
             <div>
@@ -300,7 +300,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                 type="number"
                 value={protein}
                 onChange={(e) => setProtein(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               />
             </div>
             <div>
@@ -309,7 +309,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                 type="number"
                 value={carbs}
                 onChange={(e) => setCarbs(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               />
             </div>
             <div>
@@ -318,7 +318,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                 type="number"
                 value={fat}
                 onChange={(e) => setFat(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               />
             </div>
           </div>
@@ -333,7 +333,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white"
+              className="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-[#141514]"
             >
               Log Meal
             </button>
@@ -362,7 +362,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                   }}
                   className={`px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-all shrink-0 ${
                     selectedCategory === cat
-                      ? 'bg-emerald-600 text-white shadow-sm'
+                      ? 'bg-emerald-600 text-[#141514] shadow-sm'
                       : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 hover:bg-slate-200'
                   }`}
                 >
@@ -389,7 +389,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             {filteredCatalog.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B0F19] hover:border-emerald-500/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group"
+                className="p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#141514] hover:border-emerald-500/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group"
               >
                 <div className="flex items-start gap-3.5">
                   <img
@@ -399,7 +399,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                   />
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-[#141514]">
                         {item.name}
                       </h4>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-semibold">
@@ -429,7 +429,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
 
                 <button
                   onClick={() => handleAddPreset(item)}
-                  className="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition-all shrink-0 flex items-center justify-center gap-1.5"
+                  className="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-[#141514] text-xs font-bold shadow-sm transition-all shrink-0 flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Log Meal</span>
@@ -469,7 +469,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <h5 className="text-xs font-bold text-slate-900 dark:text-white">
+                        <h5 className="text-xs font-bold text-slate-900 dark:text-[#141514]">
                           {meal.name}
                         </h5>
                         <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">

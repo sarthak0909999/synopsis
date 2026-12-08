@@ -51,16 +51,16 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-white dark:bg-[#111827] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg bg-white dark:bg-[#FFFFFF] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-editorial overflow-hidden">
         
         {/* Modal Top Banner (Dark Luxe inspired by reference image 3rd screen) */}
-        <div className="relative h-44 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 flex items-end justify-between p-6">
+        <div className="relative h-44 bg-[#141514] flex items-end justify-between p-6">
           <button
             onClick={() => {
               sounds.playClick();
               onClose();
             }}
-            className="absolute top-4 right-4 p-2 rounded-full bg-slate-800/80 text-slate-300 hover:text-white transition-colors"
+            className="absolute top-4 right-4 p-2 rounded-full bg-slate-800/80 text-slate-300 hover:text-[#141514] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -70,9 +70,9 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
             <img
               src={profile.avatar}
               alt={profile.name}
-              className="w-24 h-24 rounded-2xl object-cover ring-4 ring-emerald-500 shadow-glow-emerald"
+              className="w-24 h-24 rounded-2xl object-cover ring-4 ring-emerald-500 shadow-card-soft"
             />
-            <div className="text-white pb-1">
+            <div className="text-[#141514] pb-1">
               <h3 className="text-lg font-bold">{profile.name}</h3>
               <p className="text-xs text-slate-300">{profile.year}</p>
             </div>
@@ -83,7 +83,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
               sounds.playClick();
               setIsEditing(!isEditing);
             }}
-            className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 flex items-center gap-1.5"
+            className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#141514] backdrop-blur-md border border-white/20 flex items-center gap-1.5"
           >
             <Edit3 className="w-3.5 h-3.5" />
             <span>{isEditing ? 'Cancel' : 'Edit Stats'}</span>
@@ -102,7 +102,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
                 <div>
@@ -111,7 +111,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
                     type="text"
                     value={formData.gpa}
                     onChange={(e) => setFormData({ ...formData, gpa: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
               </div>
@@ -122,7 +122,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
                   type="text"
                   value={formData.major}
                   onChange={(e) => setFormData({ ...formData, major: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                 />
               </div>
 
@@ -133,7 +133,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
                     type="text"
                     value={formData.age}
                     onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-                    className="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
                 <div>
@@ -142,7 +142,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
                     type="text"
                     value={formData.weight}
                     onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
-                    className="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
                 <div>
@@ -151,7 +151,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
                     type="text"
                     value={formData.height}
                     onChange={(e) => setFormData({ ...formData, height: e.target.value })}
-                    className="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
                 <div>
@@ -160,7 +160,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
                     type="text"
                     value={formData.bodyFat}
                     onChange={(e) => setFormData({ ...formData, bodyFat: e.target.value })}
-                    className="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
               </div>
@@ -175,7 +175,7 @@ export const StudentProfileModal = ({ isOpen, onClose, profile, onUpdateProfile 
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white"
+                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-[#141514]"
                 >
                   Save Changes
                 </button>

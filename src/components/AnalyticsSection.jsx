@@ -63,7 +63,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
   const bestDayName = analytics.weekDays[bestDayIndex];
 
   return (
-    <div id="analytics" className="bg-white dark:bg-[#111827] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
+    <div id="analytics" className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
@@ -71,7 +71,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
             <BarChart3 className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-[#141514]">
               Weekly Performance Analytics
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -90,7 +90,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
               activeMetric === 'study'
                 ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-[#141514]'
             }`}
           >
             <Brain className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
               activeMetric === 'fitness'
                 ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-[#141514]'
             }`}
           >
             <Footprints className="w-3.5 h-3.5" />
@@ -120,7 +120,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
               activeMetric === 'nutrition'
                 ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-[#141514]'
             }`}
           >
             <Utensils className="w-3.5 h-3.5" />
@@ -133,7 +133,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
           <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Weekly Daily Average</div>
-          <div className="text-2xl font-extrabold text-slate-900 dark:text-white font-mono mt-0.5">
+          <div className="text-2xl font-extrabold text-slate-900 dark:text-[#141514] font-mono mt-0.5">
             {averageValue} <span className="text-xs font-normal text-slate-400">{curr.unit}</span>
           </div>
           <div className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1 font-semibold">
@@ -144,7 +144,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
 
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
           <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Peak Performance Day</div>
-          <div className="text-2xl font-extrabold text-slate-900 dark:text-white font-mono mt-0.5">
+          <div className="text-2xl font-extrabold text-slate-900 dark:text-[#141514] font-mono mt-0.5">
             {bestDayName} <span className="text-xs font-normal text-slate-400">({Math.max(...curr.data)} {curr.unit})</span>
           </div>
           <div className="text-[11px] text-indigo-600 dark:text-indigo-400 mt-1 font-semibold">
@@ -179,7 +179,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
             className="absolute left-0 right-0 border-b-2 border-dashed border-slate-300 dark:border-slate-700 z-0 pointer-events-none"
             style={{ bottom: `${(curr.target / curr.max) * 85}%` }}
           >
-            <span className="absolute right-0 -top-4 text-[10px] font-mono text-slate-400 bg-white dark:bg-[#111827] px-1">
+            <span className="absolute right-0 -top-4 text-[10px] font-mono text-slate-400 bg-white dark:bg-[#FFFFFF] px-1">
               Target ({curr.target} {curr.unit})
             </span>
           </div>
@@ -200,7 +200,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
               >
                 {/* Tooltip */}
                 {isHovered && (
-                  <div className="absolute -top-10 bg-slate-900 text-white text-[11px] font-mono px-2.5 py-1 rounded-lg shadow-lg pointer-events-none whitespace-nowrap z-20 animate-fade-in border border-slate-700">
+                  <div className="absolute -top-10 bg-slate-900 text-[#141514] text-[11px] font-mono px-2.5 py-1 rounded-lg shadow-card-soft pointer-events-none whitespace-nowrap z-20 animate-fade-in border border-slate-700">
                     <span className="font-bold">{day}: </span>
                     <span>{val} {curr.unit}</span>
                   </div>
@@ -210,7 +210,7 @@ export const AnalyticsSection = ({ analytics, streakEngine }) => {
                 <div 
                   className={`w-full max-w-[42px] rounded-t-xl transition-all duration-300 ${
                     isHovered 
-                      ? `${curr.activeColor} shadow-lg scale-105` 
+                      ? `${curr.activeColor} shadow-card-soft scale-105` 
                       : isToday 
                       ? `${curr.color} shadow-md` 
                       : 'bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600'

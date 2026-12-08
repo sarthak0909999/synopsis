@@ -40,7 +40,7 @@ export const DashboardOverview = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Welcome & University Student Hero Banner (Reflecting Reference Image Aesthetics) */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-[#0F172A] text-white p-6 sm:p-8 border border-slate-800 shadow-card-dark">
+        <div className="relative overflow-hidden rounded-3xl bg-[#141514] text-[#F7F5F0] p-6 sm:p-8 border border-[#2A2B29] shadow-editorial">
           {/* Subtle Ambient Radial Highlights */}
           <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-1/3 -mb-12 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -54,7 +54,7 @@ export const DashboardOverview = ({
                 <img 
                   src={profile.avatar} 
                   alt={profile.name}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover ring-4 ring-emerald-500/40 shadow-glow-emerald group-hover:scale-105 transition-transform" 
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover ring-4 ring-emerald-500/40 shadow-card-soft group-hover:scale-105 transition-transform" 
                 />
                 <div className="absolute -bottom-1 -right-1 p-1 bg-emerald-500 text-slate-950 rounded-full shadow">
                   <Award className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -63,7 +63,7 @@ export const DashboardOverview = ({
 
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  <h2 className="text-xl sm:text-2xl tracking-tight text-[#141514]">
                     {profile.name}
                   </h2>
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold">
@@ -90,7 +90,7 @@ export const DashboardOverview = ({
             <div className="flex items-center gap-4 bg-white/5 backdrop-blur-md px-5 py-4 rounded-2xl border border-white/10 self-stretch sm:self-auto justify-between sm:justify-start">
               <div>
                 <div className="text-xs text-slate-400 font-medium">Daily Completion</div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white flex items-baseline gap-1">
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#141514] flex items-baseline gap-1">
                   <span>{overallProgress}%</span>
                   <span className="text-xs font-semibold text-emerald-400">On Target</span>
                 </div>
@@ -128,16 +128,16 @@ export const DashboardOverview = ({
         {/* STREAK ENGINE & GRACE DAY CONCEPT CARD */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Main Streak Counter & History */}
-          <div className="lg:col-span-8 bg-white dark:bg-[#111827] rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
+          <div className="lg:col-span-8 bg-white dark:bg-[#FFFFFF] rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-emerald-500 p-0.5 shadow-glow-emerald">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-emerald-500 p-0.5 shadow-card-soft">
                   <div className="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center">
                     <Flame className="w-6 h-6 text-emerald-400 fill-emerald-400 animate-bounce" style={{ animationDuration: '2s' }} />
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-[#141514] flex items-center gap-2">
                     <span>Active Streak Engine</span>
                     <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-mono">
                       Level 4
@@ -214,14 +214,14 @@ export const DashboardOverview = ({
           </div>
 
           {/* Grace Days Engine Concept Card (Amber Theme as specified) */}
-          <div className="lg:col-span-4 bg-gradient-to-br from-amber-50/90 via-white to-amber-50/40 dark:from-[#1A150B] dark:via-[#111827] dark:to-[#18140E] rounded-3xl p-6 sm:p-7 border border-amber-200/80 dark:border-amber-900/60 shadow-card-soft flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-gradient-to-br from-amber-50/90 via-white to-amber-50/40 dark:from-[#F6EEDB] dark:via-[#FFFFFF] dark:to-[#F6EEDB] rounded-3xl p-6 sm:p-7 border border-amber-200/80 dark:border-amber-900/60 shadow-card-soft flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <div className="p-2 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400">
                     <Shield className="w-5 h-5 fill-amber-500/20" />
                   </div>
-                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-base font-bold text-slate-900 dark:text-[#141514]">
                     Grace-Day Engine
                   </h4>
                 </div>
@@ -265,7 +265,7 @@ export const DashboardOverview = ({
                 }}
                 className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                   streakEngine.shieldActive 
-                    ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-glow-amber' 
+                    ? 'bg-amber-500 hover:bg-amber-600 text-[#141514] shadow-card-soft' 
                     : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -279,7 +279,7 @@ export const DashboardOverview = ({
         {/* 4 CORE EXECUTIVE DASHBOARD METRIC TILES */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Card 1: Study Blocks */}
-          <div className="bg-white dark:bg-[#111827] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-indigo-400/50 transition-all group">
+          <div className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-indigo-400/50 transition-all group">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
                 Study Blocks
@@ -289,7 +289,7 @@ export const DashboardOverview = ({
               </div>
             </div>
             <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-[#141514]">
                 {study.focusBlocksToday} / {study.dailyBlockTarget}
               </span>
               <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">
@@ -310,7 +310,7 @@ export const DashboardOverview = ({
           </div>
 
           {/* Card 2: Academic Checklist Progress */}
-          <div className="bg-white dark:bg-[#111827] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-emerald-400/50 transition-all group">
+          <div className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-emerald-400/50 transition-all group">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
                 Habits & Tasks
@@ -320,7 +320,7 @@ export const DashboardOverview = ({
               </div>
             </div>
             <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-[#141514]">
                 {completedHabitsCount} / {totalHabitsCount}
               </span>
               <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -340,7 +340,7 @@ export const DashboardOverview = ({
           </div>
 
           {/* Card 3: Fitness & Steps */}
-          <div className="bg-white dark:bg-[#111827] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-amber-400/50 transition-all group">
+          <div className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-amber-400/50 transition-all group">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
                 Steps & Cardio
@@ -350,7 +350,7 @@ export const DashboardOverview = ({
               </div>
             </div>
             <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-[#141514]">
                 {fitness.stepsToday.toLocaleString()}
               </span>
               <span className="text-xs text-slate-400 font-semibold">
@@ -370,7 +370,7 @@ export const DashboardOverview = ({
           </div>
 
           {/* Card 4: Nutrition & Fuel */}
-          <div className="bg-white dark:bg-[#111827] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-emerald-400/50 transition-all group">
+          <div className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-emerald-400/50 transition-all group">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
                 Fuel & Nutrition
@@ -380,7 +380,7 @@ export const DashboardOverview = ({
               </div>
             </div>
             <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-[#141514]">
                 {calorieConsumed}
               </span>
               <span className="text-xs text-slate-400 font-semibold">

@@ -68,7 +68,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
   };
 
   return (
-    <div id="habits" className="bg-white dark:bg-[#111827] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
+    <div id="habits" className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
@@ -76,7 +76,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
             <BookOpen className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-[#141514] flex items-center gap-2">
               <span>Daily Academic Checklist</span>
               <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-mono">
                 {completedCount}/{totalCount} Completed
@@ -93,7 +93,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
             sounds.playClick();
             setShowAddForm(!showAddForm);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-glow-indigo transition-all self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-[#141514] text-xs font-semibold shadow-card-soft transition-all self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>{showAddForm ? 'Close Form' : 'Add Academic Task'}</span>
@@ -116,7 +116,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
             placeholder="e.g., Code Binary Tree Inversion & BFS in LeetCode"
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514] focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -125,7 +125,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
               <select
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               >
                 <option value="Academic">Academic</option>
                 <option value="Reading">Reading</option>
@@ -139,7 +139,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
               <select
                 value={newPriority}
                 onChange={(e) => setNewPriority(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               >
                 <option value="High">High</option>
                 <option value="Medium">Medium</option>
@@ -155,7 +155,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
                 max="180"
                 value={newEstMin}
                 onChange={(e) => setNewEstMin(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
               />
             </div>
           </div>
@@ -170,7 +170,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white"
+              className="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-[#141514]"
             >
               Save Habit
             </button>
@@ -190,7 +190,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
             }}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 ${
               filter === cat
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                ? 'bg-slate-900 text-[#141514] dark:bg-white dark:text-slate-900 shadow-sm'
                 : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -223,7 +223,7 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
                   aria-label={habit.completed ? "Mark incomplete" : "Mark complete"}
                 >
                   {habit.completed ? (
-                    <div className="w-6 h-6 rounded-lg bg-emerald-500 flex items-center justify-center text-white shadow-glow-emerald">
+                    <div className="w-6 h-6 rounded-lg bg-emerald-500 flex items-center justify-center text-[#141514] shadow-card-soft">
                       <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
                     </div>
                   ) : (

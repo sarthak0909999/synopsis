@@ -8,44 +8,92 @@ export default {
   theme: {
     extend: {
       colors: {
+        /* Editorial brand tokens (source of truth; mirrors CSS custom properties in index.css) */
         brand: {
-          bg: '#F8FAFC',
+          canvas: '#F7F5F0',
           surface: '#FFFFFF',
-          darkBg: '#090D16',
-          darkCard: '#111827',
-          darkCardBorder: '#1F2937',
-          indigo: '#4F46E5',
-          indigoHover: '#4338CA',
-          emerald: '#10B981',
-          emeraldLight: '#D1FAE5',
-          neonEmerald: '#22C55E',
-          lime: '#84CC16',
-          amber: '#F59E0B',
-          amberLight: '#FEF3C7',
-          slateMuted: '#64748B',
-          slateDark: '#0F172A'
-        }
+          subtle: '#EFECE6',
+          ink: '#141514',
+          inkSoft: '#5C5E5A',
+          inkMuted: '#8A8C87',
+          sage: '#2F6B58',
+          sageHover: '#245445',
+          sageSoft: '#E3EDE8',
+          ochre: '#C89B3C',
+          ochreSoft: '#F6EEDB',
+          hairline: '#E2DFD7',
+          strong: '#C9C5BB'
+        },
+        /*
+          Palette remap for the reskin.
+          The existing components were written against the dark slate/indigo/emerald
+          scale. Each shade is remapped to its editorial equivalent so the markup
+          keeps its structure while the surface, text and accent colors all move to
+          the cream / ink / sage system:
+            dark panels  (slate-700..950) -> white / subtle surfaces
+            light text   (slate-100..400) -> ink text scale
+            indigo       -> sage accent
+            emerald      -> sage success
+            amber        -> ochre
+        */
+        slate: {
+          50:  '#F7F5F0',
+          100: '#141514',
+          200: '#1C1D1C',
+          300: '#3A3B38',
+          400: '#5C5E5A',
+          500: '#5C5E5A',
+          600: '#4A4C48',
+          700: '#FFFFFF',
+          800: '#FFFFFF',
+          900: '#FFFFFF',
+          950: '#141514'
+        },
+        indigo: {
+          200: '#E3EDE8',
+          300: '#7FB39E',
+          400: '#3D8A71',
+          500: '#2F6B58',
+          600: '#245445',
+          700: '#245445',
+          800: '#E3EDE8',
+          900: '#E3EDE8',
+          950: '#E3EDE8'
+        },
+        emerald: {
+          50:  '#E3EDE8',
+          300: '#3D8A71',
+          400: '#2F6B58',
+          500: '#2F6B58',
+          600: '#245445',
+          950: '#E3EDE8'
+        },
+        amber: {
+          300: '#D9B25F',
+          400: '#C89B3C',
+          500: '#C89B3C',
+          600: '#A9812B',
+          50:  '#F6EEDB',
+          900: '#F6EEDB',
+          950: '#F6EEDB'
+        },
+        white: '#F7F5F0',
+        black: '#141514'
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['Manrope', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
       },
       boxShadow: {
-        'glow-indigo': '0 0 25px -5px rgba(79, 70, 229, 0.4)',
-        'glow-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.4)',
-        'glow-amber': '0 0 25px -5px rgba(245, 158, 11, 0.4)',
-        'card-soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
-        'card-dark': '0 10px 30px -10px rgba(0, 0, 0, 0.6)',
+        'card-soft': '0 4px 12px rgba(20, 21, 20, 0.06)',
+        'card': '0 1px 2px rgba(20, 21, 20, 0.04)',
+        'editorial': '0 24px 60px -30px rgba(20, 21, 20, 0.35)'
       },
-      animation: {
-        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 4s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-6px)' },
-        }
+      borderRadius: {
+        'xl': '8px',
+        '2xl': '12px',
+        '3xl': '12px'
       }
     },
   },

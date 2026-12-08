@@ -104,7 +104,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
   ];
 
   return (
-    <div id="pomodoro" className="bg-white dark:bg-[#111827] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
+    <div id="pomodoro" className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
       <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
         
         {/* Left / Info & Subject Selector */}
@@ -114,7 +114,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
               <Brain className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-[#141514]">
                 Active Pomodoro Focus Engine
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -130,7 +130,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
                 mode === 'focus' 
                   ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' 
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-[#141514]'
               }`}
             >
               <Zap className="w-3.5 h-3.5" />
@@ -142,7 +142,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
                 mode === 'short' 
                   ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' 
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-[#141514]'
               }`}
             >
               <Coffee className="w-3.5 h-3.5" />
@@ -154,7 +154,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
                 mode === 'long' 
                   ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm' 
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-[#141514]'
               }`}
             >
               <Coffee className="w-3.5 h-3.5" />
@@ -185,7 +185,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
                   placeholder="e.g. Organic Chemistry Final Prep"
                   value={customSubjectInput}
                   onChange={(e) => setCustomSubjectInput(e.target.value)}
-                  className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-[#141514] focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
                 <button
                   onClick={() => {
@@ -196,7 +196,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
                       sounds.playClick();
                     }
                   }}
-                  className="px-3 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700"
+                  className="px-3 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-[#141514] hover:bg-indigo-700"
                 >
                   Set
                 </button>
@@ -208,7 +208,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
                   setSelectedSubject(e.target.value);
                   sounds.playClick();
                 }}
-                className="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-[#141514] focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
                 {subjects.map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -280,7 +280,7 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
               <span className={`text-xs font-mono font-bold tracking-widest uppercase mb-1 ${presets[mode].color}`}>
                 {presets[mode].name}
               </span>
-              <span className="text-5xl sm:text-6xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight">
+              <span className="text-5xl sm:text-6xl font-extrabold text-slate-900 dark:text-[#141514] font-mono tracking-tight">
                 {formatTime(timeLeft)}
               </span>
               <span className="text-xs text-slate-400 dark:text-slate-500 font-medium max-w-[170px] truncate mt-1">
@@ -293,10 +293,10 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
           <div className="flex items-center gap-3 mt-6">
             <button
               onClick={toggleTimer}
-              className={`px-8 py-3.5 rounded-xl font-bold text-sm text-white shadow-lg transition-all duration-300 flex items-center gap-2 transform active:scale-95 ${
+              className={`px-8 py-3.5 rounded-xl font-bold text-sm text-[#141514] shadow-card-soft transition-all duration-300 flex items-center gap-2 transform active:scale-95 ${
                 isRunning 
-                  ? 'bg-amber-500 hover:bg-amber-600 shadow-glow-amber' 
-                  : 'bg-indigo-600 hover:bg-indigo-500 shadow-glow-indigo'
+                  ? 'bg-amber-500 hover:bg-amber-600 shadow-card-soft' 
+                  : 'bg-indigo-600 hover:bg-indigo-500 shadow-card-soft'
               }`}
             >
               {isRunning ? (

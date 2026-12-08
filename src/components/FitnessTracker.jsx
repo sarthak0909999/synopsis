@@ -70,7 +70,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
   };
 
   return (
-    <div id="fitness" className="bg-white dark:bg-[#111827] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
+    <div id="fitness" className="bg-white dark:bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
@@ -78,7 +78,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
             <Dumbbell className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-[#141514]">
               Fitness & Movement Goals
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -92,7 +92,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
             sounds.playClick();
             setShowWorkoutForm(!showWorkoutForm);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-glow-indigo transition-all self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-[#141514] text-xs font-semibold shadow-card-soft transition-all self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>{showWorkoutForm ? 'Close Form' : 'Log Workout Session'}</span>
@@ -103,7 +103,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6">
         
         {/* STEP COUNTER TRACKER WIDGET */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-slate-50 via-white to-amber-50/20 dark:from-[#0E1524] dark:via-[#111827] dark:to-[#171A24] rounded-2xl p-6 border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-gradient-to-br from-slate-50 via-white to-amber-50/20 dark:from-[#EFECE6] dark:via-[#FFFFFF] dark:to-[#FFFFFF] rounded-2xl p-6 border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5 font-mono">
@@ -141,7 +141,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
 
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <Footprints className="w-5 h-5 text-amber-500 mb-0.5" />
-                <span className="text-3xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight">
+                <span className="text-3xl font-extrabold text-slate-900 dark:text-[#141514] font-mono tracking-tight">
                   {fitness.stepsToday.toLocaleString()}
                 </span>
                 <span className="text-[11px] text-slate-400">
@@ -181,7 +181,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
               </button>
               <button
                 onClick={() => handleStepAdd(2500)}
-                className="py-2 px-3 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition-colors"
+                className="py-2 px-3 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-[#141514] shadow-sm transition-colors"
               >
                 +2,500
               </button>
@@ -205,7 +205,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
                   <select
                     value={workoutType}
                     onChange={(e) => setWorkoutType(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   >
                     {workoutTypes.map((t) => (
                       <option key={t} value={t}>{t}</option>
@@ -221,7 +221,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
                     placeholder="e.g. Leg Day: Squats & Romanian Deadlifts"
                     value={workoutName}
                     onChange={(e) => setWorkoutName(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
               </div>
@@ -235,7 +235,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
                     max="240"
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
 
@@ -244,7 +244,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
                   <select
                     value={intensity}
                     onChange={(e) => setIntensity(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   >
                     <option value="High">High (Vigorous)</option>
                     <option value="Medium">Medium (Moderate)</option>
@@ -260,7 +260,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
                     max="60"
                     value={sets}
                     onChange={(e) => setSets(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-[#141514]"
                   />
                 </div>
               </div>
@@ -275,7 +275,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white"
+                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-[#141514]"
                 >
                   Save Workout Log
                 </button>
@@ -311,7 +311,7 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-[#141514]">
                             {w.name}
                           </h4>
                           <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">

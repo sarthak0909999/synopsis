@@ -15,7 +15,7 @@ export const Footer = () => {
               </div>
             </div>
             <div>
-              <span className="font-extrabold text-base text-white tracking-tight">
+              <span className="font-bold text-base text-[#141514] tracking-tight font-serif">
                 Smart Life & Habit Tracker
               </span>
               <p className="text-xs text-slate-400">

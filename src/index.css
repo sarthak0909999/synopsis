@@ -2,63 +2,116 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Backgrounds */
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFECE6;
+  --bg-ink: #141514;
+
+  /* Typography Colors */
+  --text-primary: #141514;
+  --text-secondary: #5C5E5A;
+  --text-muted: #8A8C87;
+  --text-on-ink: #F7F5F0;
+
+  /* Accents */
+  --accent-sage: #2F6B58;
+  --accent-sage-hover: #245445;
+  --accent-sage-soft: #E3EDE8;
+  --accent-ochre: #C89B3C;
+  --accent-ochre-soft: #F6EEDB;
+
+  /* Borders */
+  --border-hairline: #E2DFD7;
+  --border-strong: #C9C5BB;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(20, 21, 20, 0.04);
+  --shadow-sm: 0 4px 12px rgba(20, 21, 20, 0.06);
+
+  /* Font Families */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Animation */
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
+  html,
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #07090E;
-    color: #F1F5F9;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-sage);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
-/* Glassmorphism utilities - luxury obsidian dark */
-.glass-panel {
-  background: rgba(17, 24, 39, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Editorial entrance: a quiet 4px rise, once */
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.glass-pill {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+.animate-editorial-enter {
+  animation: editorialFadeIn var(--duration-base) var(--ease-editorial) both;
 }
 
-/* Custom sleek dark scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Ink surfaces: the dark band used by the hero and the sticky nav.
+   Panels on it use warm translucent ink instead of glassmorphism. */
+.ink-panel {
+  background: rgba(20, 21, 20, 0.72);
+  border: 1px solid rgba(247, 245, 240, 0.12);
 }
 
-::-webkit-scrollbar-track {
-  background: #07090E;
+/* Cards on the cream canvas: solid surfaces, hairline borders, no glass */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #1F2937;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #374151;
-}
-
-/* Glowing text and gradient utilities */
-.text-gradient-indigo {
-  background: linear-gradient(135deg, #818CF8 0%, #6366F1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-emerald {
-  background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-amber {
-  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

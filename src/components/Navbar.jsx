@@ -60,8 +60,8 @@ export const Navbar = ({
     <header 
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-[#070A12]/95 backdrop-blur-md shadow-lg border-b border-white/10' 
-          : 'bg-[#070A12]/80 backdrop-blur-md border-b border-white/5'
+          ? 'bg-[#F7F5F0]/95 backdrop-blur-md shadow-card-soft border-b border-[#E2DFD7]' 
+          : 'bg-[#F7F5F0]/80 backdrop-blur-md border-b border-[#E2DFD7]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
@@ -71,33 +71,33 @@ export const Navbar = ({
           onClick={() => sounds.playClick()}
           className="flex items-center gap-3 group focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-emerald-400 p-0.5 shadow-md group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#141514] p-1.5 shadow-card group-hover:scale-105 transition-transform">
+            <div className="w-full h-full flex items-center justify-center">
               <Flame className="w-5 h-5 text-emerald-400 fill-emerald-400" />
             </div>
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-base sm:text-lg tracking-tight text-white">
+              <span className="font-bold text-base sm:text-lg tracking-tight text-[#141514] font-serif">
                 Smart Life
               </span>
-              <span className="px-1.5 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-indigo-950 text-indigo-300 border border-indigo-800/50">
+              <span className="px-1.5 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-[#2F6B58] text-[#F7F5F0] border border-[#2F6B58]">
                 OS
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 -mt-1 hidden sm:block">
+            <p className="text-[11px] text-[#8A8C87] -mt-1 hidden sm:block">
               Habit & Productivity Tracker
             </p>
           </div>
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300">
+        <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-[#5C5E5A]">
           {navLinks.map((link) => (
             <button
               key={link.name}
               onClick={() => handleNavClick(link.href)}
-              className="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors"
+              className="px-3 py-2 rounded-lg text-[#5C5E5A] hover:text-[#141514] hover:bg-[#EFECE6] transition-colors"
             >
               {link.name}
             </button>
@@ -109,9 +109,9 @@ export const Navbar = ({
           {/* Live Streak Pill */}
           <div 
             title="Current Streak Count (Active)"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-800/80 text-xs font-bold shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E3EDE8] text-[#2F6B58] border border-[#E3EDE8] text-xs font-bold shadow-sm"
           >
-            <Flame className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400 animate-pulse" />
+            <Flame className="w-3.5 h-3.5 fill-[#2F6B58] text-[#2F6B58]" />
             <span>{streakCount}d</span>
           </div>
 
@@ -132,7 +132,7 @@ export const Navbar = ({
               sounds.toggleSound(next);
               sounds.playClick();
             }}
-            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+            className="p-2 rounded-lg text-[#8A8C87] hover:text-[#141514] hover:bg-[#EFECE6] transition-colors"
             title={soundEnabled ? "Mute interactive sounds" : "Enable sound effects"}
           >
             {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
@@ -140,7 +140,7 @@ export const Navbar = ({
 
           {/* Dark Mode Indicator / Toggle */}
           <div
-            className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono"
+            className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-[#E2DFD7] text-slate-300 text-xs font-mono"
             title="Dark Theme Active Across All Pages"
           >
             <Moon className="w-3.5 h-3.5 text-indigo-400 fill-indigo-400/30" />
@@ -166,7 +166,7 @@ export const Navbar = ({
               sounds.playClick();
               onOpenProfile();
             }}
-            className="flex items-center gap-2 p-1 pl-1.5 pr-2 rounded-full border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors group"
+            className="flex items-center gap-2 p-1 pl-1.5 pr-2 rounded-full border border-slate-200 dark:border-[#E2DFD7] hover:border-indigo-400 transition-colors group"
           >
             <img 
               src={profile?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"}
@@ -190,7 +190,7 @@ export const Navbar = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0B0F19] border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
+        <div className="lg:hidden bg-white border-b border-[#E2DFD7] px-4 pt-3 pb-6 space-y-2">
           {navLinks.map((link) => (
             <button
               key={link.name}
@@ -201,7 +201,7 @@ export const Navbar = ({
               <span className="text-xs text-indigo-400">→</span>
             </button>
           ))}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
+          <div className="pt-3 border-t border-[#E2DFD7] flex items-center justify-between">
             <span className="text-xs text-slate-400">Presentation Ready</span>
             <button
               onClick={() => {
