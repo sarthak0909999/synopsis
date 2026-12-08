@@ -7,6 +7,7 @@ import {
   initialStudentData 
 } from './utils/storage';
 import { sounds } from './utils/soundEffects';
+import { computeStreak, bestStreak, analyticsFromHistory, userLeagueRow, todayKey, dayKey } from './utils/metrics';
 
 // Components
 import { Navbar } from './components/Navbar';
@@ -32,6 +33,58 @@ export default function App() {
   useEffect(() => {
     saveStoredData(data);
   }, [data]);
+
+  // Mirror today's board state into the daily history (single source of truth
+  // for streaks, analytics, heatmap and league). Runs whenever board data
+  // changes; only writes when the entry actually differs.
+  useEffect(() => {
+    const k = todayKey();
+    const entry = {
+      totalTasks: data.habits.length,
+      completedTasks: data.habits.filter((h) => h.completed).length,
+      focusBlocks: data.study.focusBlocksToday,
+      focusMinutes: data.study.totalMinutesToday,
+      steps: data.fitness.stepsToday,
+      workoutMins: data.fitness.workoutMinutesToday,
+      protein: data.nutrition.meals.reduce((a, m) => a + (m.protein || 0), 0),
+      calories: data.nutrition.meals.reduce((a, m) => a + (m.calories || 0), 0),
+      shield: data.streakEngine.shieldActive
+    };
+    const cur = data.history?.[k];
+    if (cur && JSON.stringify(cur) === JSON.stringify(entry)) return;
+    setData((prev) => ({
+      ...prev,
+      history: { ...prev.history, [k]: entry }
+    }));
+  }, [
+    data.habits,
+    data.study.focusBlocksToday,
+    data.study.totalMinutesToday,
+    data.fitness.stepsToday,
+    data.fitness.workoutMinutesToday,
+    data.fitness.workouts,
+    data.nutrition.meals,
+    data.streakEngine.shieldActive
+  ]);
+
+  // Derived values, computed from history on every render
+  const liveStreak = computeStreak(data.history, data.streakEngine.shieldActive);
+  const liveBest = Math.max(bestStreak(data.history, data.streakEngine.shieldActive), data.streakEngine.bestStreak);
+  const liveStreakEngine = {
+    ...data.streakEngine,
+    currentStreak: liveStreak,
+    bestStreak: liveBest,
+    streakHistory: Array.from({ length: 7 }, (_, idx) => {
+      const d = new Date();
+      d.setDate(d.getDate() - (6 - idx));
+      const e = data.history[dayKey(d)];
+      return e ? (e.shield || (e.totalTasks > 0 ? e.completedTasks / e.totalTasks >= 0.75 : e.focusBlocks >= 4)) : false;
+    })
+  };
+  const liveAnalytics = { ...data.analytics, ...analyticsFromHistory(data.history, data.nutrition) };
+  const liveLeaderboard = data.leaderboard.map((u) =>
+    u.isUser ? { ...u, ...userLeagueRow(data.history, data.profile, liveStreak, data.streakEngine.graceDaysUsed) } : u
+  );
 
   // Permanently enforce dark mode on root HTML
   useEffect(() => {
@@ -291,7 +344,7 @@ export default function App() {
         
         {/* Core Section 2: Dashboard Overview & Streak Engine */}
         <DashboardOverview
-          streakEngine={data.streakEngine}
+          streakEngine={liveStreakEngine}
           onToggleGraceShield={handleToggleGraceShield}
           overallProgress={overallProgress}
           study={data.study}
@@ -339,15 +392,15 @@ export default function App() {
         {/* Core Section 6: Analytics & Charts */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnalyticsSection
-            analytics={data.analytics}
-            streakEngine={data.streakEngine}
+            analytics={liveAnalytics}
+            streakEngine={liveStreakEngine}
           />
         </div>
 
         {/* Campus Leaderboard (Homage to Reference Image) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <CampusLeaderboard
-            leaderboard={data.leaderboard}
+            leaderboard={liveLeaderboard}
           />
         </div>
 

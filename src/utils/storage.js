@@ -1,8 +1,40 @@
 // Storage and State Management for Smart Life & Habit Tracker
 
-const STORAGE_KEY = 'smart_life_habit_tracker_v1';
+const STORAGE_KEY = 'smart_life_habit_tracker_v2';
+
+/* Deterministic 90-day seeded history so the analytics, heatmap and league
+   have real data on first run. Each day: completed/total tasks, focus
+   blocks and minutes, steps, workout minutes, protein and calories. */
+const buildHistory = (days = 90) => {
+  const out = {};
+  const pad = (n) => String(n).padStart(2, '0');
+  const now = new Date();
+  for (let i = days; i >= 1; i--) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - i);
+    const k = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const s = (i * 7919) % 100; // deterministic pseudo-random per day
+    const total = 5 + (s % 2);
+    const completed = Math.min(total, 3 + (s % 4));
+    const focus = Math.round((s % 5) * 0.9);
+    const rest = i % 7 === 0;
+    out[k] = {
+      totalTasks: total,
+      completedTasks: completed,
+      focusBlocks: focus,
+      focusMinutes: focus * 25,
+      steps: rest ? 4000 + (s % 2000) : 6500 + (s % 6000),
+      workoutMins: rest ? 0 : 30 + (s % 40),
+      protein: 90 + (s % 80),
+      calories: 1500 + (s % 900),
+      shield: false
+    };
+  }
+  return out;
+};
 
 export const initialStudentData = {
+  history: buildHistory(),
   profile: {
     name: "Emma Richardson",
     university: "State University / CS & Tech",
@@ -235,7 +267,12 @@ export const loadStoredData = () => {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return initialStudentData;
     const parsed = JSON.parse(raw);
-    return { ...initialStudentData, ...parsed };
+    // Deep-merge history so a stored state never loses seed history days
+    return {
+      ...initialStudentData,
+      ...parsed,
+      history: { ...initialStudentData.history, ...(parsed.history || {}) }
+    };
   } catch (err) {
     console.warn("Error loading stored data:", err);
     return initialStudentData;
