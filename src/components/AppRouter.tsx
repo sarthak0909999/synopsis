@@ -40,20 +40,12 @@ const LIVE_ROUTES = [
   'overview',
   'tasks',
   'projects',
+  'calendar',
   'focus',
   'wellness',
   'insights',
   'journal-goals',
   'settings',
-];
-
-const PLACEHOLDERS: Array<{ to: string; title: string; phase: string; description: string }> = [
-  {
-    to: '/calendar',
-    title: 'Calendar',
-    phase: 'Phase 4',
-    description: 'Time-blocked schedule uniting focus sessions, habits, and deadlines.',
-  },
 ];
 
 /** Resets scroll on every route change. Must live inside the Router. */
@@ -78,15 +70,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         <Route path="/" element={<Navigate to="/overview" replace />} />
         {LIVE_ROUTES.map((key) => (
           <Route key={key} path={`/${key}`} element={pages[key] ?? null} />
-        ))}
-        {PLACEHOLDERS.map(({ to, title, phase, description }) => (
-          <Route
-            key={to}
-            path={to}
-            element={
-              <PlaceholderModule title={title} phase={phase} description={description} />
-            }
-          />
         ))}
         <Route path="*" element={<Navigate to="/overview" replace />} />
       </Routes>

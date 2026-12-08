@@ -23,6 +23,7 @@ import { StudentProfileModal } from './components/StudentProfileModal';
 import { Projects } from './components/Projects';
 import { Goals } from './components/Goals';
 import { Journal } from './components/Journal';
+import { Calendar } from './components/Calendar';
 import { StudentProfileCard } from './components/StudentProfileCard';
 
 export default function App() {
@@ -343,6 +344,15 @@ export default function App() {
     setData((prev) => ({ ...prev, journal: prev.journal.filter((j) => j.id !== id) }));
   };
 
+  // Calendar events
+  const handleAddEvent = (event) => {
+    setData((prev) => ({ ...prev, calendarEvents: [event, ...prev.calendarEvents] }));
+    showNotification(`"${event.title}" added to the calendar.`);
+  };
+  const handleDeleteEvent = (id) => {
+    setData((prev) => ({ ...prev, calendarEvents: prev.calendarEvents.filter((e) => e.id !== id) }));
+  };
+
   const totalProteinLogged = data.nutrition.meals.reduce((acc, m) => acc + (m.protein || 0), 0);
 
   return (
@@ -435,6 +445,15 @@ export default function App() {
                 onDeleteEntry={handleDeleteEntry}
               />
             </div>
+          ),
+          calendar: (
+            <Calendar
+              events={data.calendarEvents || []}
+              history={data.history}
+              goals={data.goals || []}
+              onAddEvent={handleAddEvent}
+              onDeleteEvent={handleDeleteEvent}
+            />
           ),
           settings: (
             <StudentProfileCard

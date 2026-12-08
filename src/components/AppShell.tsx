@@ -32,7 +32,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Overview', to: '/overview', icon: LayoutGrid, ready: true },
   { label: 'Tasks', to: '/tasks', icon: CheckSquare },
   { label: 'Projects', to: '/projects', icon: FolderKanban, ready: true },
-  { label: 'Calendar', to: '/calendar', icon: Calendar },
+  { label: 'Calendar', to: '/calendar', icon: Calendar, ready: true },
   { label: 'Habits', to: '/habits', icon: Repeat },
   { label: 'Focus', to: '/focus', icon: Timer, ready: true },
   { label: 'Wellness', to: '/wellness', icon: HeartPulse, ready: true },

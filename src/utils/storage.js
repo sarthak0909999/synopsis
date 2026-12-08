@@ -58,6 +58,22 @@ export const initialStudentData = {
       text: 'Longest focus streak of the week today. The 25-minute blocks work better than marathon sessions. Tomorrow: finish the ablation script before the gym.'
     }
   ],
+  calendarEvents: [
+    {
+      id: 'cal-1',
+      date: new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10),
+      title: 'Midterm — Deep Learning',
+      time: '09:00',
+      kind: 'exam'
+    },
+    {
+      id: 'cal-2',
+      date: new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10),
+      title: 'Capstone advisor sync',
+      time: '15:30',
+      kind: 'class'
+    }
+  ],
   profile: {
     name: "Emma Richardson",
     university: "State University / CS & Tech",
