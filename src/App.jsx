@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import { 
   loadStoredData, 
@@ -10,8 +11,7 @@ import { sounds } from './utils/soundEffects';
 import { computeStreak, bestStreak, analyticsFromHistory, userLeagueRow, todayKey, dayKey } from './utils/metrics';
 
 // Components
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
+import { AppShell } from './components/AppShell';
 import { DashboardOverview } from './components/DashboardOverview';
 import { PomodoroTimer } from './components/PomodoroTimer';
 import { AcademicHabits } from './components/AcademicHabits';
@@ -23,11 +23,10 @@ import { StudentProfileModal } from './components/StudentProfileModal';
 import { Projects } from './components/Projects';
 import { Goals } from './components/Goals';
 import { Journal } from './components/Journal';
-import { Footer } from './components/Footer';
+import { StudentProfileCard } from './components/StudentProfileCard';
 
 export default function App() {
   const [data, setData] = useState(() => loadStoredData());
-  const [isDarkMode, setIsDarkMode] = useState(true); // Permanent dark mode default as requested
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [notification, setNotification] = useState(null);
@@ -344,16 +343,20 @@ export default function App() {
     setData((prev) => ({ ...prev, journal: prev.journal.filter((j) => j.id !== id) }));
   };
 
-  const scrollToDashboard = () => {
-    const el = document.getElementById('dashboard');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   const totalProteinLogged = data.nutrition.meals.reduce((acc, m) => acc + (m.protein || 0), 0);
 
+  // Route pages: one module per route, composed inside the AppShell.
+  const routeKey = useLocation().pathname;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [routeKey]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#141514] transition-colors duration-300">
-      
+    <AppShell
+      muted={!soundEnabled}
+      onToggleMute={() => setSoundEnabled((s) => !s)}
+      userName={data.profile?.name?.split(' ')[0] || 'Sarthak'}
+    >
       {/* Toast Notification Alert */}
       {notification && (
         <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white border border-slate-700 shadow-editorial text-xs font-semibold flex items-center gap-2 animate-bounce">
@@ -361,117 +364,119 @@ export default function App() {
         </div>
       )}
 
-      {/* Hero Video & Dedicated Sub-Section Action Bar */}
-      <HeroSection 
-        onExplore={scrollToDashboard}
-        streakCount={data.streakEngine.currentStreak}
-        focusBlocks={data.study.focusBlocksToday}
-        steps={data.fitness.stepsToday}
-        protein={totalProteinLogged}
-      />
-
-      {/* Main SaaS App Bar (Dark Obsidian) */}
-      <Navbar
-        streakCount={data.streakEngine.currentStreak}
-        graceDays={data.streakEngine.graceDaysAvailable}
-        overallProgress={overallProgress}
-        isDarkMode={isDarkMode}
-        setIsDarkMode={setIsDarkMode}
-        soundEnabled={soundEnabled}
-        setSoundEnabled={setSoundEnabled}
-        onResetDemoData={handleResetDemoData}
-        onOpenProfile={() => setProfileModalOpen(true)}
-        profile={data.profile}
-      />
-
-      {/* Main Tracking Dashboard Body - All Dark Obsidian Aesthetic */}
-      <main className="flex-1 space-y-12 pb-16 bg-[#F7F5F0]">
-        
-        {/* Core Section 2: Dashboard Overview & Streak Engine */}
-        <DashboardOverview
-          streakEngine={liveStreakEngine}
-          onToggleGraceShield={handleToggleGraceShield}
-          overallProgress={overallProgress}
-          study={data.study}
-          habits={data.habits}
-          fitness={data.fitness}
-          nutrition={data.nutrition}
-          profile={data.profile}
-          onOpenProfile={() => setProfileModalOpen(true)}
+      <Routes>
+        <Route
+          path="/overview"
+          element={
+            <div className="space-y-10">
+              <DashboardOverview
+                streakEngine={liveStreakEngine}
+                onToggleGraceShield={handleToggleGraceShield}
+                overallProgress={overallProgress}
+                study={data.study}
+                habits={data.habits}
+                fitness={data.fitness}
+                nutrition={data.nutrition}
+                profile={data.profile}
+                onOpenProfile={() => setProfileModalOpen(true)}
+              />
+              <CampusLeaderboard leaderboard={liveLeaderboard} />
+            </div>
+          }
         />
-
-        {/* Core Section 3: Study Planner & Productivity Tracker */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <PomodoroTimer
-            study={data.study}
-            onCompleteFocusBlock={handleCompleteFocusBlock}
-          />
-
-          <AcademicHabits
-            habits={data.habits}
-            onToggleHabit={handleToggleHabit}
-            onAddHabit={handleAddHabit}
-            onDeleteHabit={handleDeleteHabit}
-          />
-        </div>
-
-        {/* Core Section 4: Fitness & Workout Goals */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FitnessTracker
-            fitness={data.fitness}
-            onAddSteps={handleAddSteps}
-            onLogWorkout={handleLogWorkout}
-            onDeleteWorkout={handleDeleteWorkout}
-          />
-        </div>
-
-        {/* Core Section 5: Diet & Nutrition Monitor */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <NutritionTracker
-            nutrition={data.nutrition}
-            onAddMeal={handleAddMeal}
-            onDeleteMeal={handleDeleteMeal}
-          />
-        </div>
-
-        {/* Core Section 6: Analytics & Charts */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnalyticsSection
-            analytics={liveAnalytics}
-            streakEngine={liveStreakEngine}
-          />
-        </div>
-
-
-        {/* Projects, Goals, Journal */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <Projects
-            projects={data.projects || []}
-            onAddProject={handleAddProject}
-            onToggleMilestone={handleToggleMilestone}
-            onDeleteProject={handleDeleteProject}
-          />
-          <Goals
-            goals={data.goals || []}
-            onAddGoal={handleAddGoal}
-            onUpdateGoal={handleUpdateGoal}
-            onDeleteGoal={handleDeleteGoal}
-          />
-          <Journal
-            entries={data.journal || []}
-            onAddEntry={handleAddEntry}
-            onDeleteEntry={handleDeleteEntry}
-          />
-        </div>
-
-        {/* Campus Leaderboard (Homage to Reference Image) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <CampusLeaderboard
-            leaderboard={liveLeaderboard}
-          />
-        </div>
-
-      </main>
+        <Route
+          path="/tasks"
+          element={
+            <AcademicHabits
+              habits={data.habits}
+              onToggleHabit={handleToggleHabit}
+              onAddHabit={handleAddHabit}
+              onDeleteHabit={handleDeleteHabit}
+            />
+          }
+        />
+        <Route
+          path="/projects"
+          element={
+            <Projects
+              projects={data.projects || []}
+              onAddProject={handleAddProject}
+              onToggleMilestone={handleToggleMilestone}
+              onDeleteProject={handleDeleteProject}
+            />
+          }
+        />
+        <Route
+          path="/focus"
+          element={
+            <PomodoroTimer
+              study={data.study}
+              onCompleteFocusBlock={handleCompleteFocusBlock}
+            />
+          }
+        />
+        <Route
+          path="/wellness"
+          element={
+            <div className="space-y-10">
+              <FitnessTracker
+                fitness={data.fitness}
+                onAddSteps={handleAddSteps}
+                onLogWorkout={handleLogWorkout}
+                onDeleteWorkout={handleDeleteWorkout}
+              />
+              <NutritionTracker
+                nutrition={data.nutrition}
+                onAddMeal={handleAddMeal}
+                onDeleteMeal={handleDeleteMeal}
+              />
+              <p className="font-mono-num text-[11px] text-[#8A8C87]">
+                {totalProteinLogged}g protein logged today.
+              </p>
+            </div>
+          }
+        />
+        <Route
+          path="/insights"
+          element={
+            <AnalyticsSection
+              analytics={liveAnalytics}
+              streakEngine={liveStreakEngine}
+            />
+          }
+        />
+        <Route
+          path="/journal-goals"
+          element={
+            <div className="space-y-10">
+              <Goals
+                goals={data.goals || []}
+                onAddGoal={handleAddGoal}
+                onUpdateGoal={handleUpdateGoal}
+                onDeleteGoal={handleDeleteGoal}
+              />
+              <Journal
+                entries={data.journal || []}
+                onAddEntry={handleAddEntry}
+                onDeleteEntry={handleDeleteEntry}
+              />
+            </div>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <StudentProfileCard
+              profile={data.profile}
+              overallProgress={overallProgress}
+              onOpenProfile={() => setProfileModalOpen(true)}
+              onResetDemoData={handleResetDemoData}
+            />
+          }
+        />
+        {/* Calendar, Habits and anything unrouted fall back to Overview. */}
+        <Route path="*" element={<Navigate to="/overview" replace />} />
+      </Routes>
 
       {/* Student Profile Modal */}
       <StudentProfileModal
@@ -480,10 +485,6 @@ export default function App() {
         profile={data.profile}
         onUpdateProfile={handleUpdateProfile}
       />
-
-      {/* Footer */}
-      <Footer />
-
-    </div>
+    </AppShell>
   );
 }

@@ -63,7 +63,7 @@ export const DashboardOverview = ({
 
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl sm:text-2xl tracking-tight text-[#141514]">
+                  <h2 className="text-xl sm:text-2xl tracking-tight text-[#F7F5F0]">
                     {profile.name}
                   </h2>
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold">
