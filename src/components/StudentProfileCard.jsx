@@ -2,7 +2,7 @@ import React from 'react';
 import { WidgetCard, SectionHeader, Button } from './ui';
 
 // Minimal Settings page: profile summary, edit entry point and demo reset.
-export const StudentProfileCard = ({ profile, overallProgress, onOpenProfile, onResetDemoData }) => (
+export const StudentProfileCard = ({ profile, overallProgress, onOpenProfile, onResetDemoData, cloudEnabled = false }) => (
   <div className="max-w-xl space-y-6">
     <WidgetCard padded={false} className="p-6 sm:p-8">
       <SectionHeader eyebrow="Workspace" title="Settings" />
@@ -36,7 +36,7 @@ export const StudentProfileCard = ({ profile, overallProgress, onOpenProfile, on
         </div>
         <div className="flex justify-between border-b border-[#E2DFD7] pb-2">
           <dt className="text-[#5C5E5A]">Sync</dt>
-          <dd className="text-[#8A8C87]">Coming soon</dd>
+          <dd className="text-[#8A8C87]">{cloudEnabled ? 'Supabase' : 'Coming soon'}</dd>
         </div>
       </dl>
       <div className="mt-8 flex flex-wrap gap-3">

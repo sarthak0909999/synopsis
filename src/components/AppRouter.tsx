@@ -33,6 +33,7 @@ interface AppRouterProps {
   muted?: boolean;
   onToggleMute?: () => void;
   userName?: string;
+  cloudEnabled?: boolean;
 }
 
 /** Routes that have a real module wired in App.jsx. The rest render placeholders. */
@@ -62,10 +63,11 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   muted,
   onToggleMute,
   userName,
+  cloudEnabled,
 }) => (
   <BrowserRouter>
     <ScrollToTop />
-    <AppShell muted={muted} onToggleMute={onToggleMute} userName={userName}>
+    <AppShell muted={muted} onToggleMute={onToggleMute} userName={userName} cloudEnabled={cloudEnabled}>
       <Routes>
         <Route path="/" element={<Navigate to="/overview" replace />} />
         {LIVE_ROUTES.map((key) => (

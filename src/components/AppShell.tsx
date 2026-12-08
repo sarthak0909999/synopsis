@@ -46,6 +46,7 @@ interface AppShellProps {
   muted?: boolean;
   onToggleMute?: () => void;
   userName?: string;
+  cloudEnabled?: boolean;
 }
 
 export const AppShell: React.FC<AppShellProps> = ({
@@ -53,6 +54,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   muted = false,
   onToggleMute,
   userName = 'Sarthak',
+  cloudEnabled = false,
 }) => {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -130,7 +132,9 @@ export const AppShell: React.FC<AppShellProps> = ({
           {!collapsed && (
             <div className="min-w-0">
               <p className="text-xs font-semibold text-[#141514] truncate">{userName}</p>
-              <p className="font-mono-num text-[11px] text-[#5C5E5A] truncate">Local Workspace</p>
+              <p className="font-mono-num text-[11px] text-[#5C5E5A] truncate">
+                {cloudEnabled ? 'Cloud workspace' : 'Local workspace'}
+              </p>
             </div>
           )}
         </div>

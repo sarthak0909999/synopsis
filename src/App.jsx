@@ -24,13 +24,24 @@ import { Projects } from './components/Projects';
 import { Goals } from './components/Goals';
 import { Journal } from './components/Journal';
 import { Calendar } from './components/Calendar';
+import { SyncPanel } from './components/SyncPanel';
 import { StudentProfileCard } from './components/StudentProfileCard';
+import {
+  cloudEnabled,
+  getSessionUser,
+  onAuthChange,
+  pullCloudState,
+  pushCloudState,
+} from './utils/supabase';
 
 export default function App() {
   const [data, setData] = useState(() => loadStoredData());
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [notification, setNotification] = useState(null);
+  const [cloudUser, setCloudUser] = useState(null);
+  const [lastSync, setLastSync] = useState(null);
+  const [syncing, setSyncing] = useState(false);
 
   // Sync state to LocalStorage
   useEffect(() => {
@@ -355,6 +366,54 @@ export default function App() {
 
   const totalProteinLogged = data.nutrition.meals.reduce((acc, m) => acc + (m.protein || 0), 0);
 
+  /* ---------- Cloud session + sync ---------- */
+  useEffect(() => {
+    if (!cloudEnabled) return;
+    let alive = true;
+    getSessionUser().then((u) => alive && setCloudUser(u));
+    const unsub = onAuthChange((u) => alive && setCloudUser(u));
+    return () => {
+      alive = false;
+      unsub?.();
+    };
+  }, []);
+
+  // Push on sign-in, then whenever local data changes (debounced).
+  useEffect(() => {
+    if (!cloudEnabled || !cloudUser) return;
+    const timer = setTimeout(() => {
+      pushCloudState(cloudUser.id, data)
+        .then(() => setLastSync(Date.now()))
+        .catch((e) => console.warn('cloud push failed:', e?.message));
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [cloudUser, data]);
+
+  const handleSync = async (direction) => {
+    if (!cloudEnabled || !cloudUser) return;
+    setSyncing(true);
+    try {
+      if (direction === 'push') {
+        await pushCloudState(cloudUser.id, data);
+        setLastSync(Date.now());
+        showNotification('Workspace pushed to cloud.');
+      } else {
+        const remote = await pullCloudState(cloudUser.id);
+        if (remote?.state) {
+          setData(remote.state);
+          setLastSync(Date.now());
+          showNotification('Workspace restored from cloud.');
+        } else {
+          showNotification('Nothing in the cloud yet — push first.');
+        }
+      }
+    } catch (e) {
+      showNotification(`Sync failed: ${e.message}`);
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   return (
     <>
       {/* Toast Notification Alert */}
@@ -368,6 +427,7 @@ export default function App() {
         muted={!soundEnabled}
         onToggleMute={() => setSoundEnabled((s) => !s)}
         userName={data.profile?.name?.split(' ')[0] || 'Sarthak'}
+        cloudEnabled={cloudEnabled}
         pages={{
           overview: (
             <div className="space-y-10">
@@ -456,12 +516,21 @@ export default function App() {
             />
           ),
           settings: (
-            <StudentProfileCard
-              profile={data.profile}
-              overallProgress={overallProgress}
-              onOpenProfile={() => setProfileModalOpen(true)}
-              onResetDemoData={handleResetDemoData}
-            />
+            <div className="space-y-8">
+              <StudentProfileCard
+                profile={data.profile}
+                overallProgress={overallProgress}
+                onOpenProfile={() => setProfileModalOpen(true)}
+                onResetDemoData={handleResetDemoData}
+                cloudEnabled={cloudEnabled}
+              />
+              <SyncPanel
+                user={cloudUser}
+                lastSync={lastSync}
+                syncing={syncing}
+                onSync={handleSync}
+              />
+            </div>
           ),
         }}
       />
