@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { ArrowDown, Flame, Sparkles, Brain, Dumbbell, ShieldCheck, Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { sounds } from '../utils/soundEffects';
+import { StatDisplay, StatStripGrid } from './ui';
 
 export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protein }) => {
   const videoRef = useRef(null);
@@ -158,47 +159,12 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
           </div>
 
           {/* Quick Metrics Bar (Placed cleanly below the video) */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 flex-1 basis-full">
-            <div className="p-3.5 rounded-xl bg-white border border-[#E2DFD7] flex items-center gap-3 text-left hover:border-[#2F6B58]/40 transition-colors shadow-card">
-              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
-                <Flame className="w-4 h-4 fill-emerald-400" />
-              </div>
-              <div>
-                <div className="text-base font-bold font-mono text-[#141514]">{streakCount} Days</div>
-                <div className="text-[11px] text-[#8A8C87] font-medium">Active Streak</div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-white border border-[#E2DFD7] flex items-center gap-3 text-left hover:border-[#2F6B58]/40 transition-colors shadow-card">
-              <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400">
-                <Brain className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-base font-bold font-mono text-[#141514]">{focusBlocks} Blocks</div>
-                <div className="text-[11px] text-[#8A8C87] font-medium">Focus Recorded</div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-white border border-[#E2DFD7] flex items-center gap-3 text-left hover:border-[#C89B3C]/40 transition-colors shadow-card">
-              <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400">
-                <Dumbbell className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-base font-bold font-mono text-[#141514]">{steps.toLocaleString()}</div>
-                <div className="text-[11px] text-[#8A8C87] font-medium">Daily Steps</div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-white border border-[#E2DFD7] flex items-center gap-3 text-left hover:border-[#2F6B58]/40 transition-colors shadow-card">
-              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-base font-bold font-mono text-[#141514]">{protein}g</div>
-                <div className="text-[11px] text-[#8A8C87] font-medium">Protein Logged</div>
-              </div>
-            </div>
-          </div>
+          <StatStripGrid>
+            <StatDisplay label="Active Streak" value={`${streakCount} days`} accent="sage" />
+            <StatDisplay label="Focus Recorded" value={`${focusBlocks} blocks`} accent="sage" />
+            <StatDisplay label="Daily Steps" value={steps.toLocaleString()} accent="ochre" />
+            <StatDisplay label="Protein Logged" value={`${protein}g`} accent="neutral" />
+          </StatStripGrid>
 
         </div>
       </div>

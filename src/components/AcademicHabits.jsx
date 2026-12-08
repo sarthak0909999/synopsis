@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '../utils/soundEffects';
+import { TaskRow, Button } from './ui';
 
 export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabit }) => {
   const [filter, setFilter] = useState('All');
@@ -209,79 +210,29 @@ export const AcademicHabits = ({ habits, onToggleHabit, onAddHabit, onDeleteHabi
           filteredHabits.map((habit) => (
             <div
               key={habit.id}
-              className={`flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 group ${
-                habit.completed
-                  ? 'bg-emerald-50/40 border-emerald-200/80 dark:bg-emerald-950/20 dark:border-emerald-900/40'
-                  : 'bg-slate-50/70 border-slate-200/70 dark:bg-slate-900/60 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-              }`}
+              className="group relative"
             >
-              {/* Checkbox & Details */}
-              <div className="flex items-center gap-3.5 flex-1 min-w-0 pr-4">
-                <button
-                  onClick={() => handleToggle(habit.id)}
-                  className="focus:outline-none transition-transform active:scale-90"
-                  aria-label={habit.completed ? "Mark incomplete" : "Mark complete"}
-                >
-                  {habit.completed ? (
-                    <div className="w-6 h-6 rounded-lg bg-emerald-500 flex items-center justify-center text-[#141514] shadow-card-soft">
-                      <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
-                    </div>
-                  ) : (
-                    <div className="w-6 h-6 rounded-lg border-2 border-slate-300 dark:border-slate-600 hover:border-emerald-500 dark:hover:border-emerald-400 transition-colors" />
-                  )}
-                </button>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-sm font-semibold transition-all ${
-                      habit.completed 
-                        ? 'line-through text-slate-400 dark:text-slate-500' 
-                        : 'text-slate-800 dark:text-slate-100'
-                    }`}>
-                      {habit.title}
-                    </span>
-
-                    {/* Priority badge */}
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${
-                      habit.priority === 'High'
-                        ? 'bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-400'
-                        : habit.priority === 'Medium'
-                        ? 'bg-amber-50 text-amber-600 dark:bg-amber-950 dark:text-amber-400'
-                        : 'bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400'
-                    }`}>
-                      {habit.priority}
-                    </span>
-
-                    {/* Category tag */}
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">
-                      {habit.category}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-400" />
-                      ~{habit.estimatedMin} mins
-                    </span>
-                    <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-mono font-medium">
-                      <Flame className="w-3 h-3 fill-emerald-500 text-emerald-500" />
-                      {habit.streak}d streak
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Delete Button */}
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onDeleteHabit(habit.id);
-                }}
-                className="opacity-0 group-hover:opacity-100 p-2 text-slate-400 hover:text-red-500 rounded-lg transition-all"
-                title="Delete task"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
+              <TaskRow
+                title={habit.title}
+                completed={habit.completed}
+                onToggle={() => handleToggle(habit.id)}
+                category={habit.category}
+                durationMeta={`~${habit.estimatedMin} mins · ${habit.priority} priority`}
+                streak={habit.streak}
+                trailing={
+                  <button
+                    onClick={() => {
+                      sounds.playClick();
+                      onDeleteHabit(habit.id);
+                    }}
+                    className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-2 text-[#8A8C87] hover:text-[#B3541E] rounded-lg transition-all"
+                    title="Delete task"
+                    aria-label={`Delete ${habit.title}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                }
+              />
             </div>
           ))
         )}

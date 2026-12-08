@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '../utils/soundEffects';
+import { Button } from './ui';
 
 export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }) => {
   const [mode, setMode] = useState('focus'); // 'focus' | 'short' | 'long'
@@ -291,13 +292,10 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
 
           {/* Timer Controls */}
           <div className="flex items-center gap-3 mt-6">
-            <button
+            <Button
               onClick={toggleTimer}
-              className={`px-8 py-3.5 rounded-xl font-bold text-sm text-[#141514] shadow-card-soft transition-all duration-300 flex items-center gap-2 transform active:scale-95 ${
-                isRunning 
-                  ? 'bg-amber-500 hover:bg-amber-600 shadow-card-soft' 
-                  : 'bg-indigo-600 hover:bg-indigo-500 shadow-card-soft'
-              }`}
+              variant={isRunning ? 'primary' : 'sage'}
+              className="!h-12 !px-8 font-bold"
             >
               {isRunning ? (
                 <>
@@ -310,15 +308,16 @@ export const PomodoroTimer = ({ study, onCompleteFocusBlock, onAddStudyMinutes }
                   <span>Start Focus</span>
                 </>
               )}
-            </button>
+            </Button>
 
-            <button
+            <Button
               onClick={resetTimer}
-              className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+              variant="ghost"
+              className="!h-12 !w-12 !px-0"
               title="Reset Timer"
             >
               <RotateCcw className="w-4 h-4" />
-            </button>
+            </Button>
           </div>
         </div>
 

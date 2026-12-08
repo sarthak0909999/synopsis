@@ -12,6 +12,7 @@ import {
   Trash2
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { Button } from './ui';
 import { sounds } from '../utils/soundEffects';
 
 export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWorkout }) => {
@@ -167,24 +168,9 @@ export const FitnessTracker = ({ fitness, onAddSteps, onLogWorkout, onDeleteWork
           <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800">
             <span className="text-[11px] text-slate-400 block mb-2">Quick Add Campus Steps:</span>
             <div className="grid grid-cols-3 gap-2">
-              <button
-                onClick={() => handleStepAdd(500)}
-                className="py-2 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-700 dark:text-slate-200 transition-colors"
-              >
-                +500
-              </button>
-              <button
-                onClick={() => handleStepAdd(1000)}
-                className="py-2 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-700 dark:text-slate-200 transition-colors"
-              >
-                +1,000
-              </button>
-              <button
-                onClick={() => handleStepAdd(2500)}
-                className="py-2 px-3 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-[#141514] shadow-sm transition-colors"
-              >
-                +2,500
-              </button>
+              <Button variant="secondary" size="sm" onClick={() => handleStepAdd(500)}>+500</Button>
+              <Button variant="secondary" size="sm" onClick={() => handleStepAdd(1000)}>+1,000</Button>
+              <Button variant="sage" size="sm" onClick={() => handleStepAdd(2500)}>+2,500</Button>
             </div>
           </div>
         </div>
