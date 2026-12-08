@@ -35,6 +35,29 @@ const buildHistory = (days = 90) => {
 
 export const initialStudentData = {
   history: buildHistory(),
+  projects: [
+    {
+      id: 'p-1',
+      title: 'CS501 Capstone: GNN Paper Reproduction',
+      milestones: [
+        { id: 'ms-1', title: 'Literature review complete', done: true },
+        { id: 'ms-2', title: 'PyTorch baseline reproduced', done: true },
+        { id: 'ms-3', title: 'Ablation study run', done: false },
+        { id: 'ms-4', title: 'Final write-up & submission', done: false }
+      ]
+    }
+  ],
+  goals: [
+    { id: 'g-1', title: 'LeetCode problems solved', target: 100, current: 34, step: 5, unit: 'problems', deadline: null },
+    { id: 'g-2', title: 'Networking book pages read', target: 240, current: 96, step: 30, unit: 'pages', deadline: null }
+  ],
+  journal: [
+    {
+      id: 'j-1',
+      date: new Date(Date.now() - 864e5).toISOString(),
+      text: 'Longest focus streak of the week today. The 25-minute blocks work better than marathon sessions. Tomorrow: finish the ablation script before the gym.'
+    }
+  ],
   profile: {
     name: "Emma Richardson",
     university: "State University / CS & Tech",

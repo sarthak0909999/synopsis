@@ -40,7 +40,7 @@ export const Button: React.FC<ButtonProps> = ({
 };
 
 /* ---------- WIDGET CARD ---------- */
-interface WidgetCardProps {
+interface WidgetCardProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
   className?: string;
   padded?: boolean;
@@ -50,11 +50,13 @@ export const WidgetCard: React.FC<WidgetCardProps> = ({
   children,
   className = '',
   padded = true,
+  ...rest
 }) => (
   <section
     className={`min-w-0 bg-[#FFFFFF] border border-[#E2DFD7] rounded-[8px] shadow-[0_1px_2px_rgba(20,21,20,0.03)] ${
       padded ? 'p-5' : ''
     } ${className}`}
+    {...rest}
   >
     {children}
   </section>

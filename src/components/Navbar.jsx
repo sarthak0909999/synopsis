@@ -43,6 +43,8 @@ export const Navbar = ({
     { name: 'Academic Tasks', href: '#habits' },
     { name: 'Fitness & Steps', href: '#fitness' },
     { name: 'Diet & Macros', href: '#nutrition' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Goals & Journal', href: '#goals' },
     { name: 'Analytics', href: '#analytics' },
     { name: 'Campus Ranks', href: '#leaderboard' },
   ];

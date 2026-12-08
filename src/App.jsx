@@ -20,6 +20,9 @@ import { NutritionTracker } from './components/NutritionTracker';
 import { AnalyticsSection } from './components/AnalyticsSection';
 import { CampusLeaderboard } from './components/CampusLeaderboard';
 import { StudentProfileModal } from './components/StudentProfileModal';
+import { Projects } from './components/Projects';
+import { Goals } from './components/Goals';
+import { Journal } from './components/Journal';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -299,6 +302,48 @@ export default function App() {
     showNotification("Student profile updated.");
   };
 
+
+  // Projects, Goals, Journal
+  const handleAddProject = (project) => {
+    setData((prev) => ({ ...prev, projects: [project, ...prev.projects] }));
+    showNotification(`Project "${project.title}" created.`);
+  };
+  const handleToggleMilestone = (projectId, milestoneId) => {
+    setData((prev) => ({
+      ...prev,
+      projects: prev.projects.map((p) =>
+        p.id === projectId
+          ? { ...p, milestones: p.milestones.map((m) => (m.id === milestoneId ? { ...m, done: !m.done } : m)) }
+          : p
+      )
+    }));
+  };
+  const handleDeleteProject = (id) => {
+    setData((prev) => ({ ...prev, projects: prev.projects.filter((p) => p.id !== id) }));
+    showNotification("Project removed.");
+  };
+  const handleAddGoal = (goal) => {
+    setData((prev) => ({ ...prev, goals: [goal, ...prev.goals] }));
+    showNotification(`Goal set: "${goal.title}".`);
+  };
+  const handleUpdateGoal = (id, value) => {
+    setData((prev) => ({
+      ...prev,
+      goals: prev.goals.map((g) => (g.id === id ? { ...g, current: value } : g))
+    }));
+  };
+  const handleDeleteGoal = (id) => {
+    setData((prev) => ({ ...prev, goals: prev.goals.filter((g) => g.id !== id) }));
+    showNotification("Goal removed.");
+  };
+  const handleAddEntry = (entry) => {
+    setData((prev) => ({ ...prev, journal: [entry, ...prev.journal] }));
+    showNotification("Journal entry saved.");
+  };
+  const handleDeleteEntry = (id) => {
+    setData((prev) => ({ ...prev, journal: prev.journal.filter((j) => j.id !== id) }));
+  };
+
   const scrollToDashboard = () => {
     const el = document.getElementById('dashboard');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -394,6 +439,28 @@ export default function App() {
           <AnalyticsSection
             analytics={liveAnalytics}
             streakEngine={liveStreakEngine}
+          />
+        </div>
+
+
+        {/* Projects, Goals, Journal */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <Projects
+            projects={data.projects || []}
+            onAddProject={handleAddProject}
+            onToggleMilestone={handleToggleMilestone}
+            onDeleteProject={handleDeleteProject}
+          />
+          <Goals
+            goals={data.goals || []}
+            onAddGoal={handleAddGoal}
+            onUpdateGoal={handleUpdateGoal}
+            onDeleteGoal={handleDeleteGoal}
+          />
+          <Journal
+            entries={data.journal || []}
+            onAddEntry={handleAddEntry}
+            onDeleteEntry={handleDeleteEntry}
           />
         </div>
 
