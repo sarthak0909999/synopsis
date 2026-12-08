@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import { 
   loadStoredData, 
@@ -11,7 +11,7 @@ import { sounds } from './utils/soundEffects';
 import { computeStreak, bestStreak, analyticsFromHistory, userLeagueRow, todayKey, dayKey } from './utils/metrics';
 
 // Components
-import { AppShell } from './components/AppShell';
+import { AppRouter } from './components/AppRouter';
 import { DashboardOverview } from './components/DashboardOverview';
 import { PomodoroTimer } from './components/PomodoroTimer';
 import { AcademicHabits } from './components/AcademicHabits';
@@ -345,18 +345,8 @@ export default function App() {
 
   const totalProteinLogged = data.nutrition.meals.reduce((acc, m) => acc + (m.protein || 0), 0);
 
-  // Route pages: one module per route, composed inside the AppShell.
-  const routeKey = useLocation().pathname;
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [routeKey]);
-
   return (
-    <AppShell
-      muted={!soundEnabled}
-      onToggleMute={() => setSoundEnabled((s) => !s)}
-      userName={data.profile?.name?.split(' ')[0] || 'Sarthak'}
-    >
+    <>
       {/* Toast Notification Alert */}
       {notification && (
         <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white border border-slate-700 shadow-editorial text-xs font-semibold flex items-center gap-2 animate-bounce">
@@ -364,10 +354,12 @@ export default function App() {
         </div>
       )}
 
-      <Routes>
-        <Route
-          path="/overview"
-          element={
+      <AppRouter
+        muted={!soundEnabled}
+        onToggleMute={() => setSoundEnabled((s) => !s)}
+        userName={data.profile?.name?.split(' ')[0] || 'Sarthak'}
+        pages={{
+          overview: (
             <div className="space-y-10">
               <DashboardOverview
                 streakEngine={liveStreakEngine}
@@ -382,42 +374,30 @@ export default function App() {
               />
               <CampusLeaderboard leaderboard={liveLeaderboard} />
             </div>
-          }
-        />
-        <Route
-          path="/tasks"
-          element={
+          ),
+          tasks: (
             <AcademicHabits
               habits={data.habits}
               onToggleHabit={handleToggleHabit}
               onAddHabit={handleAddHabit}
               onDeleteHabit={handleDeleteHabit}
             />
-          }
-        />
-        <Route
-          path="/projects"
-          element={
+          ),
+          projects: (
             <Projects
               projects={data.projects || []}
               onAddProject={handleAddProject}
               onToggleMilestone={handleToggleMilestone}
               onDeleteProject={handleDeleteProject}
             />
-          }
-        />
-        <Route
-          path="/focus"
-          element={
+          ),
+          focus: (
             <PomodoroTimer
               study={data.study}
               onCompleteFocusBlock={handleCompleteFocusBlock}
             />
-          }
-        />
-        <Route
-          path="/wellness"
-          element={
+          ),
+          wellness: (
             <div className="space-y-10">
               <FitnessTracker
                 fitness={data.fitness}
@@ -434,20 +414,14 @@ export default function App() {
                 {totalProteinLogged}g protein logged today.
               </p>
             </div>
-          }
-        />
-        <Route
-          path="/insights"
-          element={
+          ),
+          insights: (
             <AnalyticsSection
               analytics={liveAnalytics}
               streakEngine={liveStreakEngine}
             />
-          }
-        />
-        <Route
-          path="/journal-goals"
-          element={
+          ),
+          'journal-goals': (
             <div className="space-y-10">
               <Goals
                 goals={data.goals || []}
@@ -461,22 +435,17 @@ export default function App() {
                 onDeleteEntry={handleDeleteEntry}
               />
             </div>
-          }
-        />
-        <Route
-          path="/settings"
-          element={
+          ),
+          settings: (
             <StudentProfileCard
               profile={data.profile}
               overallProgress={overallProgress}
               onOpenProfile={() => setProfileModalOpen(true)}
               onResetDemoData={handleResetDemoData}
             />
-          }
-        />
-        {/* Calendar, Habits and anything unrouted fall back to Overview. */}
-        <Route path="*" element={<Navigate to="/overview" replace />} />
-      </Routes>
+          ),
+        }}
+      />
 
       {/* Student Profile Modal */}
       <StudentProfileModal
@@ -485,6 +454,6 @@ export default function App() {
         profile={data.profile}
         onUpdateProfile={handleUpdateProfile}
       />
-    </AppShell>
+    </>
   );
 }
